@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saya Yomizuki | Character Wiki</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--panel2:#202020;--red:#b51f2b;--red2:#e0444d;--text:#eee;--muted:#b8b8b8;--line:#393939}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,Helvetica,sans-serif}
+a{color:#f06a70;text-decoration:none}a:hover{text-decoration:underline}
+.page{max-width:1180px;margin:auto;padding:28px 24px 70px}
+.topline{height:5px;background:var(--red);margin-bottom:24px}
+h1{font:700 38px/1.2 Georgia,serif;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:16px}
+h2{font:700 25px/1.3 Georgia,serif;color:#fff;border-bottom:2px solid var(--red);padding-bottom:8px;margin:34px 0 14px}
+h3{font-size:19px;color:#f06a70;margin:24px 0 8px}
+p{margin:0 0 15px}
+.quote{background:#171717;border-left:5px solid var(--red);padding:18px 22px;margin:18px 0 25px;font:italic 18px/1.6 Georgia,serif;color:#eee}
+.intro{font-size:16px;color:#ddd;max-width:100%}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;align-items:start}
+.infobox{background:var(--panel);border:1px solid var(--line);padding:14px;float:right}
+.infobox h2{margin:0 0 12px;text-align:center;font-size:20px;border:0;background:var(--red);padding:8px}
+.portrait{background:#111;border:1px solid #444;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;padding:0}.portrait img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+.infobox table{width:100%;border-collapse:collapse;font-size:14px}
+.infobox th,.infobox td{padding:8px 7px;border-bottom:1px solid #383838;text-align:left;vertical-align:top}
+.infobox th{width:42%;color:#f0787e;font-weight:700}
+.toc{background:var(--panel);border:1px solid var(--line);padding:16px 20px;margin:24px 0;max-width:360px}
+.toc strong{display:block;color:#f0787e;margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin:3px 0}.toc-number{color:#fff}.personality-quote{margin:22px 0 18px;padding:12px 18px;border-left:3px solid var(--red);color:#e0444d;font:italic 20px/1.5 Georgia,serif;background:linear-gradient(90deg,rgba(181,31,43,.10),transparent)}.personality-quote span{display:block;margin-top:5px;text-align:right;color:#f0787e;font:italic 15px/1.5 Arial,Helvetica,sans-serif}
+.section{scroll-margin-top:20px}
+.note{color:var(--muted);font-size:13px}
+
+/* Music player */
+.music-player{background:linear-gradient(135deg,#171717,#202020);border:1px solid #393939;border-left:5px solid var(--red);border-radius:8px;padding:16px 18px;margin:0 0 25px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.music-player-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#f0787e;font:700 16px/1.4 Georgia,serif}
+.music-player-title::before{content:"♫";display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#2b1719;color:#e0444d;font:700 18px Arial,sans-serif}
+.music-player audio{display:block;width:100%;height:40px;accent-color:var(--red2)}
+.music-player audio:focus-visible{outline:2px solid var(--red2);outline-offset:4px}
+
+@media(max-width:800px){.layout{display:flex;flex-direction:column}.infobox{order:-1;width:100%;max-width:420px;float:none}.page{padding:20px 15px}h1{font-size:31px}}
+
+/* Guardian techniques — reference-inspired wiki table layout */
+.techniques-list{display:flex;flex-direction:column;gap:12px;margin:12px 0 28px}
+.technique-card{overflow:hidden;border:1px solid #493034;background:#151313}
+.technique-heading{display:grid;grid-template-columns:minmax(190px,31%) minmax(0,1fr);align-items:stretch;background:linear-gradient(100deg,#321619,#211719);border-bottom:1px solid #66343a}
+.technique-type{display:flex;align-items:center;justify-content:center;padding:10px 14px;border-right:1px solid #66343a;text-align:center;font-weight:700;color:#eee}
+.technique-type span{margin-right:5px;color:#ddd}
+.technique-type strong{color:#f0787e}
+.technique-heading h4{margin:0;padding:10px 16px;text-align:center;align-self:center;color:#fff;font-size:18px;line-height:1.45}
+.technique-kanji{font-size:.92em;font-weight:600;color:#e2d5d5}
+.technique-kanji i{font-weight:400}
+.technique-body{display:grid;grid-template-columns:minmax(210px,31%) minmax(0,1fr);align-items:stretch;background:#171515}
+.technique-media{display:flex;align-items:center;justify-content:center;min-height:190px;padding:10px;border-right:1px solid #393033;background:#100f0f}
+.technique-media img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain;object-position:center}
+.technique-media-stack{flex-direction:column;gap:8px}
+.technique-media-stack img{max-height:150px}
+.technique-description{padding:13px 16px;align-self:center;color:#e5e1e1;line-height:1.72}
+.technique-description p{margin:0}
+@media(max-width:650px){
+ .technique-heading{grid-template-columns:1fr}
+ .technique-type{border-right:0;border-bottom:1px solid #66343a;padding:8px}
+ .technique-heading h4{padding:9px 12px}
+ .technique-body{grid-template-columns:1fr}
+ .technique-media{min-height:0;border-right:0;border-bottom:1px solid #393033;padding:10px}
+ .technique-media img{width:auto;max-width:100%;max-height:260px}
+ .technique-description{padding:13px}
+}
+
+
+
+/* Roleplay Adaptation — translucent crimson rules panel */
+.roleplay-adaptation{margin:22px 0 30px}
+.roleplay-adaptation h3{margin:24px 0 12px}
+.roleplay-banner{display:block;width:100%;height:auto;max-height:220px;object-fit:cover;object-position:center;margin:12px 0;border:1px solid rgba(224,68,77,.55);box-shadow:0 5px 20px rgba(0,0,0,.28)}
+.roleplay-panel{position:relative;overflow:hidden;padding:20px 24px;margin:14px 0;background:linear-gradient(115deg,rgba(120,18,29,.34),rgba(181,31,43,.13) 52%,rgba(40,12,16,.48));border:1px solid rgba(224,68,77,.38);border-left:4px solid var(--red2);border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.18)}
+.roleplay-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.035),transparent 45%)}
+.roleplay-panel p{position:relative;margin:0 0 15px}
+.roleplay-rules{position:relative;margin:0;padding-left:22px}
+.roleplay-rules>li{padding:7px 0 7px 3px;border-bottom:1px solid rgba(224,68,77,.16)}
+.roleplay-rules>li:last-child{border-bottom:0}
+.roleplay-rules li::marker{color:#f0787e}
+.roleplay-rules ul{margin:5px 0 0;padding-left:24px;list-style-type:circle}
+.roleplay-rules ul li{padding:2px 0}
+@media(max-width:650px){.roleplay-panel{padding:15px 16px}.roleplay-banner{max-height:170px}}
+
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<main class="page">
+<h1>Saya Yomizuki (黄泉月 紗夜)</h1>
+<div class="quote">“İnsanlığın daha güzel bir geleceği hak ettiğine inanıyorum.”</div>
+<section class="music-player" aria-label="Müzik oynatıcı">
+<p class="music-player-title">Saya Yomizuki — Theme</p>
+<audio controls preload="metadata">
+<source src="saya-theme.mp3" type="audio/mpeg">
+Tarayıcınız ses oynatmayı desteklemiyor.
+</audio>
+</section>
+<div class="intro">
+<p>Saya Yomizuki, insanlığa yardım etmeyi ve onları korumayı kendisine amaç edinmiş, iyilik üzerine doğmuş bir kahramandır. Doğası gereği merhametli, şefkatli ve iyi kalpli olan Saya, insanlığın huzuru, güvenliği ve geleceği için çaba gösterir. İyilik yapmak onun için sonradan edinilmiş bir davranış değil, varoluşunun ayrılmaz bir parçasıdır.</p>
+</div>
+<div class="layout">
+<article>
+<nav class="toc">
+<strong>Contents</strong>
+<ol>
+<li><a href="#appearance">Appearance</a></li>
+<li><a href="#goal">Goal</a></li>
+<li><a href="#personality">Personality</a></li>
+<li><a href="#hobbies">Hobbies</a></li>
+<li><a href="#phobias">Phobias</a></li>
+<li><a href="#background">Background</a></li>
+<li><a href="#equipment">Equipment</a></li>
+<li><a href="#abilities">Abilities &amp; Techniques</a>
+<ul style="list-style:none;margin:3px 0 3px;padding-left:22px;">
+<li><a href="#trait"><span class="toc-number">8.1</span> Trait</a></li>
+<li><a href="#overall-abilities"><span class="toc-number">8.2</span> Overall Abilities</a></li>
+<li><a href="#lutuf"><span class="toc-number">8.3</span> Lütuf</a></li>
+</ul>
+</li>
+<li><a href="#special-ability">Special Ability</a>
+<ul style="list-style:none;margin:3px 0 3px;padding-left:22px;">
+<li><a href="#techniques"><span class="toc-number">9.1</span> Techniques</a></li>
+<li><a href="#roleplay-adaptation"><span class="toc-number">9.2</span> Roleplay Adaptation</a></li>
+</ul>
+</li>
+<li><a href="#trivia">Trivia</a></li>
+</ol>
+</nav>
+
+<section class="section" id="appearance"><h2>Appearance</h2>
+<p><img src="https://i.imgur.com/ywhSyii.jpeg" alt="Saya Yomizuki görseli 1" loading="lazy" decoding="async" style="float:left;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 16px 10px 0;">Saya Yomizuki, yirmili yaşlarının başlarında, ince yapılı ve <strong>168 cm boyunda bir kadındır</strong>. Uzun, açık kızıl saçlarını genellikle gevşek bir örgü halinde toplar. Kaşlarının hemen üzerinde biten kakülleri ve yüzünün iki yanını çerçeveleyen daha uzun saç tutamları vardır. Gözleri, irislerinin içerisinde bulunan <strong>birden fazla kırmızı halka sayesinde oldukça dikkat çekici, sarı bir renge sahiptir</strong>.</p>
+<p>Saya'nın alışılmış kıyafeti beyaz, uzun kollu bir gömlek, siyah bir kravat, siyah pantolon ve kahverengi ayakkabılardan oluşur. Zaman zaman bu kıyafetlerinin üzerine uzun, siyah bir palto da giyer. Genellikle <strong>sakin ve kendinden emin bir yüz ifadesine sahiptir</strong>; yüzünde çoğunlukla nazik bir gülümseme görülür.</p><div style="clear:both;"></div></section>
+
+<section class="section" id="goal"><h2>Goal</h2>
+<p><img src="https://i.imgur.com/KwgLFwM.jpeg" alt="Saya Yomizuki görseli 2" loading="lazy" decoding="async" style="float:right;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 0 10px 16px;">Saya'nın en büyük amacı, <strong>insanlığın huzur, güven ve mutluluk içerisinde yaşayabileceği daha iyi bir gelecek oluşturmaktır</strong>. İnsanların korkudan, acıdan ve çaresizlikten uzak bir yaşam sürebilmelerini ister. Bu doğrultuda insanlığı tehdit eden tehlikelere karşı mücadele eder ve ihtiyaç duyan herkesi korumaya çalışır.</p>
+<p>Saya, <strong>kendisini insanlığın koruyucusu olarak görür</strong>. İnsanların kendilerini savunamayacakları durumlarda onların yanında olmayı, tehlikeler karşısında bir güvence oluşturmayı ve insanlığın geleceğini korumayı amaçlar. Onun için kahraman olmak yalnızca düşmanlarla savaşmak değil, aynı zamanda insanların huzur içerisinde yaşayabilecekleri bir dünya için çaba göstermektir.</p><div style="clear:both;"></div></section>
+
+<section class="section" id="personality"><h2>Personality</h2>
+<p><img src="https://i.imgur.com/gjWtEBY.jpeg" alt="Saya Yomizuki görseli 3" loading="lazy" decoding="async" style="float:left;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 16px 10px 0;">Saya, doğası gereği <strong>iyi kalpli, merhametli ve yardımsever bir kişiliğe sahiptir</strong>. İnsanlara karşı ayrım gözetmeden iyi niyetle yaklaşır ve çevresindekilerin mutluluğunu, huzurunu ve güvenliğini önemser. Sıcak kanlı, nazik ve anlayışlı tavırlarıyla insanlarla iyi geçinmeye çalışır. Farklı düşüncelere sahip insanları anlamaya açık olsa da insanlara zarar veren davranışların karşısında durur.</p>
+<p><u>İyilik yapmak, Saya için sonradan öğrendiği veya bilinçli olarak benimsediği bir davranış değildir.</u> <strong>İnsanlığı koruma arzusu doğasının ayrılmaz bir parçasıdır</strong>. İnsanlığın iyiliği için hareket etmek, onun açısından bir görevden çok içten gelen bir eğilimdir. Bu yönüyle, insanlığı korumak üzere programlanmış bir yazılımı andırır; ancak bunu yalnızca bir zorunluluk olarak değil, <strong>insanlara duyduğu gerçek sevgi ve şefkat nedeniyle yapar</strong>.</p>
+<p><u>İnsanlığa karşı güçlü bir umut besler</u> ve <strong>insanların değişebileceğine, daha iyi hale gelebileceğine inanır</strong>. Ona göre bütün insanları kötü olarak değerlendirmek doğru değildir. insanların hata yapabilmesine rağmen iyi şeyler başarabileceklerine de inanır. Bu nedenle başkalarına yardım etmekten veya onları anlamaya çalışmaktan kolayca vazgeçmez.</p>
+<p>Saya özellikle çatışma ve savaş sırasında sakin, ölçülü ve fazla konuşmayan bir tavır sergiler. Gereksiz konuşmalardan kaçınır ve çoğu zaman <strong>kendisini sözlerinden ziyade davranışlarıyla ifade eder</strong>. Bu sessizliği insanlara karşı soğuk veya ilgisiz olduğu anlamına gelmez. Aksine, <u>ihtiyaç duyan birine yardım etmek için çoğu zaman tereddüt etmeden harekete geçer</u>. Başkalarına yardım ederken karşılığında bir şey beklemez. İnsanları korumak gerektiğinde <strong>kendi güvenliğini ikinci plana atabilir</strong> ve tehlikeye girmekten çekinmeyebilir. <img src="https://i.imgur.com/Da80Tbc.jpeg" alt="Saya Yomizuki görseli" loading="lazy" decoding="async" style="float:right;display:block;width:210px;max-width:42%;height:auto;object-fit:contain;margin:0 0 10px 16px;">Kahramanlığı yalnızca düşmanlarla savaşmak olarak görmez. <u>Asıl amacının insanların huzur içerisinde yaşayabileceği bir dünya oluşturmak olduğuna inanır.</u></p>
+<div class="personality-quote">
+<div>“Ölümün zayıf noktası umuttur”</div>
+<span>— Saya Yomizuki</span>
+</div>
+<div style="clear:both;"></div></section>
+
+<section class="section" id="hobbies"><h2>Hobbies</h2>
+<p><img src="https://i.imgur.com/dxORIl2.jpeg" alt="Saya Yomizuki görseli 4" loading="lazy" decoding="async" style="float:right;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 0 10px 16px;">Saya, boş zamanlarını insanlarla vakit geçirerek ve onlarla iletişim kurarak değerlendirmekten hoşlanır. İnsanlara yardım etmek ve başkalarının mutlu olduğunu görmek, en çok keyif aldığı şeylerden biridir. Bunun yanı sıra doğada vakit geçirmekten, çiçekler ve bitkilerle ilgilenmekten, kitap okumaktan ve hayvanlarla zaman geçirmekten hoşlanır. Özellikle sakin ve huzurlu ortamlarda bulunmayı sever. Başkalarıyla güzel anılar biriktirmek ve çevresindeki insanların yüzünde bir gülümseme oluşturabilmek, Saya için oldukça değerlidir.</p><div style="clear:both;"></div></section>
+
+<section class="section" id="phobias"><h2>Phobias</h2>
+<p><img src="https://i.imgur.com/ZuDgsY5.jpeg" alt="Saya Yomizuki görseli 5" loading="lazy" decoding="async" style="float:left;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 16px 10px 0;">Saya, en çok korumak istediği insanların zarar görmesinden veya onları tehlikeler karşısında koruyamamaktan korkar. Bir başkasının acı çekmesine tanık olmak ve elinden hiçbir şey gelmemesi, onun için oldukça üzücü ve rahatsız edici durumlardır. Bunun yanı sıra insanlığın umudunu kaybetmesinden, insanların birbirlerine karşı acımasız davranmasından ve gereksiz yere hayatların kaybedilmesinden hoşlanmaz. Şiddetin, zulmün, bencilliğin ve başkalarının acılarından zevk alan davranışların karşısında durur. Ayrıca insanların kendilerini yalnız ve çaresiz hissetmelerinden de hoşlanmaz; mümkün olduğunca kimsenin böyle hissetmek zorunda kalmadığı bir dünya ister.</p><div style="clear:both;"></div></section>
+
+<section class="section" id="background"><h2>Background</h2>
+<p><img src="https://i.imgur.com/jHbanrG.jpeg" alt="Saya Yomizuki görseli" loading="lazy" decoding="async" style="float:left;display:block;width:230px;max-width:40%;height:auto;object-fit:contain;margin:0 18px 12px 0;">Saya Yomizuki, <strong>2018 yılında dünyaya geldi</strong>. Doğumundan önce babası, <strong>annesini terk ederek ikisini de yalnız bırakmıştı</strong>. Annesi ise Saya'yı dünyaya getirdiği sırada <strong>hayatını kaybetti</strong>. <u>Henüz hayata gözlerini açtığı ilk andan itibaren ailesinden yoksun kalan Saya</u>, doğumunun ardından <strong>bir yetimhaneye yerleştirildi</strong>. Babasının kim olduğu veya annesini terk ettikten sonra nereye gittiği hakkında herhangi bir bilgiye sahip olmadan büyüdü. Ailesi olmadan büyümesine rağmen Saya'nın çocukluğu mutsuz veya sorunlu bir dönem olarak geçmedi. Yetimhanede kaldığı yıllar boyunca diğer çocuklarla oldukça iyi anlaştı. Arkadaş canlısı tavırları, insanlarla kolayca iletişim kurabilmesi ve çevresindekilere karşı gösterdiği samimiyet sayesinde kısa sürede sevilen çocuklardan biri haline geldi. Diğer çocuklarla vakit geçirmekten hoşlanıyor, yeni arkadaşlıklar kurmaktan çekinmiyor ve bulunduğu ortama kolayca uyum sağlıyordu. Yetimhanedeki hayatı boyunca <u>insanlarla kurduğu ilişkiler, onun sosyal ve sıcakkanlı kişiliğinin gelişmesinde önemli bir yere sahip oldu</u>.</p>
+<p>Saya'nın çocukluğundan itibaren sahip olduğu en belirgin özelliklerinden biri, <strong>insanları korumaya yönelik güçlü iradesiydi</strong>. Doğuştan sahip olduğu özel lütuf, onun yüksek iradesi ve insanlığı koruma isteğiyle doğrudan bağlantılıydı. Bu lütuf sayesinde iyilik yapmak ve insanlığın yararına olanı gerçekleştirmek, Saya için sonradan edinilmiş bir alışkanlıktan ziyade <strong>doğasının ayrılmaz bir parçasıydı</strong>. <u>İnsanları korumak onun için yalnızca bir sorumluluk değildi</u>; bunu içtenlikle isteyen ve başka türlü davranmakta zorlanan bir yapıya sahipti. Bu özelliği, çocukluğundan itibaren kahraman olma isteğiyle de örtüşüyordu.</p>
+<p>Kahraman olmayı küçük yaşlarından beri isteyen Saya, bu hedefi doğrultusunda gerekli eğitimleri almaya başladı. Henüz oldukça genç olmasına rağmen kahramanlık konusunda kendisini geliştirmeye istekliydi. Temel eğitimleri sırasında çeşitli yeteneklerini tanıma ve geliştirme fırsatı buldu. Bunların arasında doğuştan sahip olduğu güçte bulunuyordu. Saya, gücünün varlığından haberdardı ve çocukluğundan itibaren bu güce yönelik eğitim görüyordu. <strong>On iki yaşına geldiğinde</strong> ise gücünün kapsamını daha iyi kavrayarak sahip olduğu yeteneklerin neler yapabildiğini keşfetti.</p>
+<p><img src="https://i.imgur.com/7k0mpfW.jpeg" alt="Saya Yomizuki görseli" loading="lazy" decoding="async" style="float:right;display:block;width:230px;max-width:40%;height:auto;object-fit:contain;margin:0 0 12px 18px;"><strong>2033 yılında, on beş yaşına geldiğinde</strong> yetimhaneden ayrılan Saya, kahramanlık eğitimi almak üzere bir kahramanlık okuluna kaydoldu. Bu karar, <u>çocukluğundan beri sahip olduğu hedefini gerçekleştirebilmesi için attığı en önemli adımlardan biriydi</u>. Yeni bir eğitim ortamına giren Saya, burada hem akademik hem de uygulamalı eğitimine devam etti. Başarılı bir öğrenci olarak dikkat çeken Saya, derslerinde gösterdiği performansın yanı sıra kahramanlık konusunda da kendisini geliştirmek için çaba gösterdi. Özellikle <strong>gücünün üzerindeki kontrolünü artırmaya odaklandı</strong>. Çocukluğunda kapsamını keşfettiği ancak henüz tam olarak ustalaşamadığı gücünü, okulda aldığı eğitim ve yaptığı çalışmalar sayesinde giderek daha iyi kullanmaya başladı. Zaman içerisinde üzerinde ustalaşmayı başardı.</p>
+<p>Eğitim hayatı boyunca kahraman olma konusundaki kararlılığını koruyan Saya, mezuniyetinin ardından herhangi bir ara vermeden <strong>aktif kahramanlık hayatına başladı</strong>. Görevlerini yerine getirirken gösterdiği başarı ve güvenilirliği, zaman içerisinde devletin de dikkatini çekti. Bu nedenle Saya'ya, ülke sınırları dışında ortaya çıkan bir olayı araştırmaya yönelik önemli bir görev verildi. Görevin niteliği gereği yaşadığı bölgeden ayrılması ve başka bir ülkede bulunması gerekiyordu. Kendisine duyulan güven doğrultusunda bu görevi kabul eden Saya, <u>yaklaşık bir ila bir buçuk yıl boyunca ülkesinden uzakta kaldı</u>. Bu süre içerisinde kendisine verilen araştırma görevini sürdürdü ve karşılaştığı sorunlara rağmen <strong>görevini başarıyla tamamladı</strong>.</p>
+<p><img src="https://i.imgur.com/vJAsLUZ.jpeg" alt="Saya Yomizuki görseli 7" loading="lazy" decoding="async" style="float:left;display:block;width:230px;max-width:40%;height:auto;object-fit:contain;margin:0 18px 12px 0;">Saya'nın ülkesinden uzakta bulunduğu dönemde, yolsuzlukların artmaya başladığına dair haberler alıyordu. Tehditlerin ve tehlikelerin giderek artması, bölgede görev yapan kahramanlara duyulan ihtiyaçtan haberdardı. Üstlendiği görevi başarıyla tamamlayan Saya, bunun ardından <strong>ülkesine geri döndü</strong>. <u>Bir süredir içinde olmadığı ülkeyi tekrardan koruma görevini üstlendi.</u></p>
+<p><strong>2040 yılı itibarıyla Saya Yomizuki</strong>, eğitimini tamamlamış ve aktif olarak kahramanlık yapan genç bir kadındır. Geçmişinde ailesinden yoksun büyümüş olsa da isteklerinin, hayallerinin peşinden gitmiştir. Şimdi ise, yakın zamanda ülkesine dönen Saya, yeni görevlerde, tehlikelere karşı baş göstermeye devam etmektedir.</p><div style="clear:both;"></div></section>
+
+<section class="section" id="equipment"><h2>Equipment</h2>
+<h3>Sentinel</h3><img src="https://i.imgur.com/H9KX7K0.jpeg" alt="Sentinel kılıcı" loading="lazy" decoding="async" style="float:right;display:block;width:230px;max-width:42%;height:auto;object-fit:contain;margin:0 0 12px 16px;">
+<p><strong>Sentinel, Saya Yomizuki'nin kullandığı ve kahramanlık hayatı boyunca yanında taşıdığı kılıcıdır</strong>. Saya, kahramanlık okuluna başladıktan sonra yapılan eğitimler ve yakın dövüş antrenmanları sırasında yumruk yumruğa mücadelede pek başarılı olmadığını fark etti. Bu eksikliğini gidermek ve savaş sırasında kendisine daha uygun bir mücadele yöntemi kazandırmak amacıyla öğretmeni tarafından kendisine Sentinel isimli bir kılıç verildi.</p>
+<p>Oldukça kaliteli bir çelikten üretilmiş olan Sentinel, dayanıklılığı ve keskinliğiyle dikkat çeker. Parlak metal yüzeyi, ışığı belirgin biçimde yansıtarak kılıca kendine özgü bir görünüm kazandırır. Sade ancak estetik tasarımı, gösterişten uzak olmasına rağmen oldukça etkileyici bir görünüme sahiptir. Üretiminde kullanılan çeliğin kalitesi sayesinde hem sağlamlığını hem de keskinliğini uzun süre koruyabilir.</p>
+<p>Saya, Sentinel'i kullanmaya başladıktan sonra kılıçla mücadele konusunda kendisini geliştirmiş ve zamanla silahı kullanma konusunda deneyim kazanmıştır. Günümüzde Sentinel, onun en önemli ekipmanlarından biri olmasının yanı sıra kahramanlık okulunda geçirdiği yılları ve kendisini geliştirme sürecini de temsil etmektedir.</p><div style="clear:both;"></div></section>
+
+<section class="section" id="abilities">
+<h2>Abilities &amp; Techniques</h2>
+<h3 id="trait">Trait</h3>
+<h4 style="color:#f06a70;margin:24px 0 6px;">1. İyi Kalpli Lider</h4>
+<p><em><strong>Eğer bir ekibe sahipsen ve lider konumundaysan mükemmel bir lider olursun.</strong></em></p>
+<ul>
+<li><strong>Destekleyici Lider:</strong> <u>Takım arkadaşlarınla savaşırken %100 uyum içerisinde hareket edersin.</u> Birbirinizin hareketlerini okuyabilir ve kusursuz bir takım çalışması sergileyebilirsiniz. Ayrıca takım arkadaşların seninle sırt sırta savaştığında, birlikteyken en güçlü özellikleri +1 kademe yükselir.</li>
+<li><strong>Düşünceli Lider:</strong> Ekibini o kadar çok önemsersin ki takım arkadaşlarının sana ihanet etmesi zorlaşır. Dışarıdan insanlar da sana daha kolay ısınır.</li>
+<li><strong>Fedakar Lider:</strong> <u>Takım arkadaşlarını kendinden daha çok önemser ve onları asla yarı yolda bırakmazsın.</u> Gerektiğinde onlar için hayatını bile feda edebilirsin.</li>
+<li><strong>Ekibin Sözü:</strong> Ekibinin isteklerine büyük önem verirsin. Ancak bu durum bazen asıl hedeften sapmana neden olabilir.</li>
+<li><strong>Liderlik Gereksinimi:</strong> Eğer lider değilsen veya bir ekibin yoksa bu trait herhangi bir fayda sağlamaz.</li>
+</ul>
+
+<h4 style="color:#f06a70;margin:24px 0 6px;">2. Silah Ustası (Weapon Master)</h4>
+<p><em>Eline aldığın her kesici, ezici veya delici alet vücudunun doğal bir uzantısı haline gelir. Silahların ağırlık merkezini, savurma yarıçapını ve malzeme kalitesini tek bir bakışta veya dokunuşta kavrarsın. Kılıçtan mızrağa, baltadan gürze kadar hiçbir silah sana yabancı gelmez.</em></p>
+<ul>
+<li><u>Herhangi bir silah kategorisinde uzmanlaşmak için gereken öğrenme süreci ortadan kalkar.</u></li>
+<li>Daha önce hiç kullanmadığın yabancı bir silahı bile oldukça hızlı öğrenebilirsin.</li>
+<li><u>Silah ustalığın normalde sahip olduğun seviyeden 1 kademe daha yüksek kabul edilir.</u></li>
+<li>Silah ustalığı statüsünden daha fazla kazanım elde edersin.</li>
+</ul>
+
+<h3 id="overall-abilities">Overall Abilities</h3>
+<img src="https://i.imgur.com/i6ZUCA0.jpeg" alt="Saya Yomizuki - Overall Abilities görseli" loading="lazy" decoding="async" style="float:right;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 0 12px 18px;border-radius:4px;">
+<p>Saya, fiziksel ve zihinsel yetenekleri bakımından oldukça yetkin bir kahramandır. Savaş sırasında çevresini hızlıca değerlendirebilir, rakiplerinin hareketlerini analiz edebilir ve karşılaştığı durumlara uygun kararlar verebilir. Taktiksel düşünme becerisi ve soğukkanlılığı, özellikle karmaşık çatışmalarda önemli bir avantaj sağlar.</p>
+
+<p>Saya, savaş alanında yalnızca kendi yeteneklerine güvenmek yerine takım arkadaşlarıyla uyum içerisinde hareket etmeye de büyük önem verir. Çevresindeki kişilerin hareketlerini takip edebilir, takım çalışmasına kolayca adapte olabilir ve gerektiğinde stratejisini değiştirebilir.</p>
+
+<p>Silah kullanımı konusunda özellikle yeteneklidir. Sahip olduğu <strong>Silah Ustası traiti sayesinde farklı silah türlerine oldukça hızlı adapte olabilir</strong> ve bunları etkili biçimde kullanabilir. Özellikle öğretmeni tarafından kendisine verilen Sentinel isimli kılıçla savaşma konusunda deneyim kazanmıştır.</p>
+
+<p><strong>Zihinsel dayanıklılığı ve güçlü iradesi</strong>, zorlayıcı durumlarda kararlılığını korumasına yardımcı olur. Saya, karşılaştığı tehlikelere rağmen amaçlarından kolayca vazgeçmez ve başkalarını korumak için mücadele etmeyi sürdürür.</p>
+<div style="clear:both;"></div>
+<h3 id="lutuf">Lütuf</h3>
+<h4>ULTRAGUARDIAN</h4>
+<p><img src="https://i.imgur.com/eTWYVV8.jpeg" alt="ULTRAGUARDIAN" loading="lazy" decoding="async" style="float:left;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 16px 10px 0;">Bu lütuf, sahibinin <strong>doğuştan gelen</strong> bir yüksek iradeye sahip olmasıyla alakalıdır. Lütuf sahibi, <em>yüksek bir iradeye</em> sahip ve <strong>insanlığı koruma</strong> isteğiyle dolu. Bu nedenle, iyilikten kaçamaz veya iyilikten vaz geçemez. <em>İnsanlık için en iyi olan yolu</em> tercih eder, sorgulamadan <strong>en iyi yolu</strong> yerine getirir. Lütuf sahibi <strong><em>insanları korumak için programlanmış bir yazılım</em></strong> gibidir. Bu sebepten ötürü, <strong>savunmasız</strong> olan birisini korurken <strong>fiziksel statı +1 kademe</strong> artışa geçer.</p>
+<div style="clear:both;"></div>
+</section>
+<section class="section" id="special-ability">
+<h2>Special Ability</h2>
+<h3 id="guardian">Guardian – 守護者 (Shugosha)</h3>
+<p><img src="https://i.imgur.com/V7Z9ptL.jpeg" alt="Guardian – Shugosha" loading="lazy" decoding="async" style="float:left;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 16px 10px 0;">Guardian, kullanıcısının kendisini ve çevresini <strong>yenilemesine</strong>, aynı zamanda kendi bedenine zarar vererek bu zararı <strong>güce dönüştürmesine</strong> olanak tanıyan çok yönlü bir özel güçtür. Temelinde <u>yenilenme, fedakarlık ve güç kazanımı</u> bulunan Guardian, hem kullanıcısının hayatta kalmasını hem de birlikte savaştığı kişilerin korunmasını sağlayabilir.</p>
+<p>Guardian'ın en belirgin özelliklerinden biri, <strong>iyileştirme ve güçlendirme</strong> yeteneklerini aynı sistem içerisinde birleştirmesidir. Kullanıcı, çevresindeki müttefiklerini yenileyebilir, onların savaş sırasında ayakta kalmalarına yardımcı olabilir ve kendi gücünü geliştirmek için farklı yöntemlerden yararlanabilir. Bu yönüyle Guardian yalnızca saldırıya veya savunmaya odaklanan bir güç değil, takım savaşlarında da önemli avantajlar sağlayabilen destekleyici bir yetenektir.</p>
+<p>Bununla birlikte Guardian, kullanıcısının kendi bedenine zarar vermesini de bir güç kaynağı olarak kullanabilir. Kullanıcı, kendisine verdiği hasarı özümseyerek enerjisini yenileyebilir ve Guardian Spirit adı verilen ruhsal varlıkları oluşturabilir. Bu ruhlar, kullanıcının <strong>fiziksel kapasitesini artırmanın</strong> yanı sıra daha güçlü saldırı tekniklerinin gerçekleştirilmesine de olanak tanır.</p>
+<p>Guardian, sahip olduğu farklı teknikler sayesinde iyileştirme, güçlendirme, yakın ve uzak mesafeli saldırılar ile geniş çaplı yıkıcı hamleler gerçekleştirebilir. Bu özellikleriyle hem bireysel çatışmalarda hem de takım savaşlarında kullanılabilen oldukça esnek bir güçtür.</p>
+<div style="clear:both;"></div>
+<h3 id="techniques">Techniques</h3>
+<div class="techniques-list">
+<article class="technique-card" id="technique-1">
+  <header class="technique-heading">
+    <div class="technique-type"><span>Type:</span> <strong>Support</strong></div>
+    <h4>Imbue Armor <span class="technique-kanji">(鎧付与 <i>Yoroi Fuyo</i>)</span></h4>
+  </header>
+  <div class="technique-body">
+    <div class="technique-media"><img src="https://i.imgur.com/ytuVLBK.gif" alt="Imbue Armor" loading="lazy" decoding="async"></div>
+    <div class="technique-description"><p>Imbue Armor, kullanıcının kendisini ve seçtiği kişileri yenilemesini sağlayan <strong>destekleyici bir tekniktir</strong>. Kullanıcı, çevresindeki müttefiklerini işaretleyerek onların <strong>yaralarını iyileştirebilir</strong> ve fiziksel durumlarını yeniden toparlamalarına yardımcı olabilir. İyileştirmenin etkisi, kullanıcının harcadığı enerji miktarına bağlı olarak değişir. Bu teknik sayesinde kullanıcı, çatışma sırasında hem kendi dayanıklılığını koruyabilir hem de birlikte savaştığı kişilerin hayatta kalmasına katkıda bulunabilir.</p></div>
+  </div>
+</article>
+<article class="technique-card" id="technique-2">
+  <header class="technique-heading">
+    <div class="technique-type"><span>Type:</span> <strong>Buff</strong></div>
+    <h4>Essence Orb <span class="technique-kanji">(精髄の玉 <i>Seizui no Tama</i>)</span></h4>
+  </header>
+  <div class="technique-body">
+    <div class="technique-media"><img src="https://i.imgur.com/kYEvXnw.jpeg" alt="Essence Orb" loading="lazy" decoding="async"></div>
+    <div class="technique-description"><p>Essence Orb, Guardian&#x27;ın kullanıcısına kendi bedenine zarar vererek <strong>enerji ve Guardian Spirit kazandırma imkanı</strong> sunan bir tekniktir. Kullanıcı, bir öz küresi oluşturarak bu kürenin kendisine hasar vermesini sağlar. Kullanıcının bedeninde oluşan hasar, Essence Orb tarafından özümsenir ve karşılığında enerji yenilenmesi gerçekleşir. Verilen hasarın ağırlığına bağlı olarak kullanıcı Guardian Spirit de kazanabilir. Bu teknik, kullanıcının kendi <u>bedenini bir güç kaynağına dönüştürmesini sağlar</u>.</p></div>
+  </div>
+</article>
+<article class="technique-card" id="technique-3">
+  <header class="technique-heading">
+    <div class="technique-type"><span>Type:</span> <strong>Buff</strong></div>
+    <h4>Guardian Spirit <span class="technique-kanji">(守護霊 <i>Shugorei</i>)</span></h4>
+  </header>
+  <div class="technique-body">
+    <div class="technique-media technique-media-stack">
+      <img src="https://i.imgur.com/hFygjoX.jpeg" alt="Guardian Spirit görseli 1" loading="lazy" decoding="async">
+      <img src="https://i.imgur.com/YRJhuXH.jpeg" alt="Guardian Spirit görseli 2" loading="lazy" decoding="async">
+    </div>
+    <div class="technique-description"><p>Guardian Spirit, kullanıcının Guardian gücü aracılığıyla oluşturabildiği ruhsal varlıklardır. Bu ruhlar, kullanıcının fiziksel kapasitesini artırarak daha güçlü fiziksel hareketler gerçekleştirmesine yardımcı olur. Kullanıcının sahip olduğu Guardian Spirit miktarı arttıkça fiziksel güçlendirmesi de yükselir. Bununla birlikte Guardian Spirit, Guardian&#x27;ın diğer saldırı tekniklerinin gerçekleştirilmesinde de kullanılabilen <strong>önemli bir güç kaynağıdır</strong>.</p></div>
+  </div>
+</article>
+<article class="technique-card" id="technique-4">
+  <header class="technique-heading">
+    <div class="technique-type"><span>Type:</span> <strong>Attack</strong></div>
+    <h4>Guardian Strike <span class="technique-kanji">(守護の一撃 <i>Shugo no Ichigeki</i>)</span></h4>
+  </header>
+  <div class="technique-body">
+    <div class="technique-media"><img src="https://i.imgur.com/7IjWEV6.jpeg" alt="Guardian Strike" loading="lazy" decoding="async"></div>
+    <div class="technique-description"><p>Guardian Strike, kullanıcının sahip olduğu Guardian Spirit ruhlarını birleştirerek saldırı gücüne dönüştürmesini sağlayan bir tekniktir. Bu ruhlar bir araya getirilerek şok dalgaları veya hava kesikleri gibi saldırılar oluşturulabilir. Kullanıcı, Guardian Spirit&#x27;lerini bu saldırılarda kullandığında onlardan elde ettiği fiziksel güçlendirmeyi kaybeder. Guardian Strike, <u>biriken ruhsal gücün doğrudan saldırıya dönüştürülmesini sağlar</u>.</p></div>
+  </div>
+</article>
+<article class="technique-card" id="technique-5">
+  <header class="technique-heading">
+    <div class="technique-type"><span>Type:</span> <strong>Attack</strong></div>
+    <h4>Spiral Carve <span class="technique-kanji">(螺旋斬 <i>Rasen Zan</i>)</span></h4>
+  </header>
+  <div class="technique-body">
+    <div class="technique-media"><img src="https://i.imgur.com/4raMWfi.jpeg" alt="Spiral Carve" loading="lazy" decoding="async"></div>
+    <div class="technique-description"><p>Spiral Carve, kullanıcının çevresinde veya havada <strong>sarmal biçimli kesikler</strong> oluşturmasını sağlayan bir saldırı tekniğidir. Bu kesikler dışarıdan içeriye doğru daralan bir hareketle ilerleyerek belirlenen konuma yoğunlaşır ve o bölgeye hasar verir. Kullanıcı, bu tekniği belirli bir alanı hedef almak veya rakibini sarmal kesiklerle saldırı altına almak için kullanabilir.</p></div>
+  </div>
+</article>
+<article class="technique-card" id="technique-6">
+  <header class="technique-heading">
+    <div class="technique-type"><span>Type:</span> <strong>Attack</strong></div>
+    <h4>Awe Blast <span class="technique-kanji">(畏怖の爆発 <i>Ifu no Bakuhatsu</i>)</span></h4>
+  </header>
+  <div class="technique-body">
+    <div class="technique-media"><img src="https://i.imgur.com/P2qObPC.jpeg" alt="Awe Blast" loading="lazy" decoding="async"></div>
+    <div class="technique-description"><p>Awe Blast, kullanıcının oluşturduğu küçük ve fırlatılabilir enerji toplarını kullanarak gerçekleştirdiği <strong>patlayıcı bir saldırı tekniğidir</strong>. Kullanıcı, bu topları elinde veya çevresinde oluşturabilir. Oluşturulan küreler kısa bir süre içerisinde büyüyerek genişler ve ardından patlayarak çevresine zarar verir. Bu teknik, hem doğrudan hedeflere saldırmak hem de belirli bir alan üzerinde patlayıcı etki oluşturmak için kullanılabilir.</p></div>
+  </div>
+</article>
+<article class="technique-card" id="technique-7">
+  <header class="technique-heading">
+    <div class="technique-type"><span>Type:</span> <strong>GUARDIAN</strong></div>
+    <h4>Call Guardian Dragon <span class="technique-kanji">(守護竜召喚 <i>Shugoryū Shōkan</i>)</span></h4>
+  </header>
+  <div class="technique-body">
+    <div class="technique-media"><img src="https://i.imgur.com/N24MeiZ.jpeg" alt="Call Guardian Dragon" loading="lazy" decoding="async"></div>
+    <div class="technique-description"><p>Call Guardian Dragon, Guardian&#x27;ın <strong>zirve, maksimum tekniğidir</strong>. Kullanıcı, enerjisini ve Guardian Spirit&#x27;lerini bir araya getirerek büyük bir ejderha oluşturur. Oluşturulan ejderha, kullanıcının belirlediği bir noktaya gönderilebilir ve hedefe ulaştığında patlatılabilir. Patlamanın ardından ejderhanın ortadan kaybolmasıyla birlikte çevreye yoğun bir ısı yayılır ve güçlü bir patlama etkisi meydana gelir. Bu teknik, Guardian&#x27;ın biriktirdiği gücü <u>geniş çaplı ve yıkıcı bir saldırıya dönüştürmesini sağlar</u>.</p></div>
+  </div>
+</article>
+</div>
+
+<section class="roleplay-adaptation" id="roleplay-adaptation">
+  <h3>Roleplay Adaptation</h3>
+  <img class="roleplay-banner" src="https://i.imgur.com/FNqQEJS.jpeg" alt="Roleplay Adaptation banner">
+  <div class="roleplay-panel">
+    <p><strong>Guardian'ın rol yapma ortamındaki kullanımı</strong>, belirlenen <u>enerji</u> ve <u>Guardian Spirit</u> mekaniklerine bağlıdır. Kullanıcı, tekniklerini gerçekleştirirken sahip olduğu enerji miktarını ve Guardian Spirit birikimini göz önünde bulundurmalıdır.</p>
+
+    <ul class="roleplay-rules">
+      <li><strong>Energy Consumption:</strong> Guardian teknikleri enerji tüketir. <u>Her tekniğin kendine ait enerji maliyeti</u> bulunur.</li>
+      <li><strong>Imbue Armor:</strong> İyileştirme, <strong>15 metre</strong> içerisindeki işaretlenmiş kişilere uygulanabilir. Kullanıcı, iyileştirdiği <strong>her kişi başına 2 Guardian Spirit</strong> kazanır.
+        <ul>
+          <li>Hafif yaralanmalar: <strong>kişi başına 40 enerji.</strong></li>
+          <li>Orta dereceli yaralanmalar: <strong>kişi başına 80 enerji.</strong></li>
+          <li>Ağır yaralanmalar: <strong>kişi başına 120 enerji.</strong></li>
+        </ul>
+      </li>
+      <li><strong>Essence Orb:</strong> Kullanıcıya verdiği hasara bağlı olarak enerji yeniler ve Guardian Spirit kazandırır.
+        <ul>
+          <li>Hafif yaralanmalar: <strong>50 enerji ve 1 Guardian Spirit.</strong></li>
+          <li>Orta dereceli yaralanmalar: <strong>80 enerji ve 2 Guardian Spirit.</strong></li>
+          <li>Ağır yaralanmalar: <strong>110 enerji ve 3 Guardian Spirit.</strong></li>
+        </ul>
+      </li>
+      <li><strong>Guardian Spirit:</strong> Kullanıcı, <strong>Özel Gücü Kademesi × 2</strong> kadar Guardian Spirit bulundurabilir. Her <strong>4 Guardian Spirit</strong>, fiziksel özelliklerin altındaki bir alt statta <strong>+1 kademe</strong> artış sağlar. Bu artış, ilgili statta en fazla <strong>+3 kademeye</strong> kadar çıkabilir.</li>
+      <li><strong>Guardian Strike:</strong> Kullanımı <strong>5 Guardian Spirit</strong> gerektirir. Tekniğin etkisi <strong>bir tur</strong> sürer ve <strong>Özel Güç Kademesi +1</strong> kuvvetinde gerçekleşir.</li>
+      <li><strong>Spiral Carve:</strong> Kullanımı <strong>50 enerji</strong> gerektirir. Kullanımdan sonra <strong>3 emote cooldown</strong>'a sahiptir.</li>
+      <li><strong>Awe Blast:</strong> Kullanımı <strong>60 enerji</strong> gerektirir. Kullanımdan sonra <strong>2 emote cooldown</strong>'a sahiptir.</li>
+      <li><strong>Call Guardian Dragon:</strong> Kullanımı <strong>200 enerji ve 20 Guardian Spirit</strong> gerektirir. Saldırının hasarı, kullanıcının <strong>Özel Güç Kademesinin +3 kademe</strong> üzerindedir.</li>
+    </ul>
+  </div>
+  <img class="roleplay-banner" src="https://i.imgur.com/LymbIuk.jpeg" alt="Roleplay Adaptation banner">
+</section>
+</section>
+<section class="section" id="trivia"><h2>Trivia</h2>
+<img src="https://i.imgur.com/yit00qS.jpeg" alt="Saya Yomizuki - Trivia görseli" loading="lazy" decoding="async" style="float:right;display:block;width:220px;max-width:42%;height:auto;object-fit:contain;margin:0 0 10px 16px;">
+<ul>
+<li>Başkalarına yardım ederken karşılığında herhangi bir şey beklemez.</li>
+<li>Tehlikeli durumlarda uzun konuşmalar yapmak yerine harekete geçmeyi tercih eder.</li>
+<li>İnsanların geçmişte yaptıkları hataların, geleceklerini tamamen belirlemediğine inanır.</li>
+<li>Başkalarının mutlu olduğunu görmek, Saya'yı da mutlu eder.</li>
+<li>Çiçeklere ve bitkilere karşı özel bir ilgisi vardır.</li>
+<li>Hayvanlara karşı oldukça şefkatlidir ve onlara zarar verilmesinden hoşlanmaz.</li>
+<li>Gereksiz çatışmalardan ve anlamsız şiddetten mümkün olduğunca uzak durur.</li>
+<li>Sentinel, yakın dövüş konusunda yeterince başarılı olmadığını fark etmesinin ardından öğretmeni tarafından kendisine verilmiştir.</li>
+<li><strong>İnsanlığı korumak onun için yalnızca kahramanlık mesleğinin bir parçası değil, hayatının temel amacıdır.</strong></li>
+</ul><div style="clear:both;"></div>
+</section>
+</article>
+
+<aside class="infobox">
+<h2>Saya Yomizuki</h2>
+<div class="portrait"><img src="https://i.imgur.com/XwZTMcS.jpeg" alt="Saya Yomizuki"></div>
+<table>
+<tr><th>Full Name</th><td>Saya Yomizuki (黄泉月 紗夜)</td></tr>
+<tr><th>Age</th><td>22</td></tr>
+<tr><th>Gender</th><td>Kadın</td></tr>
+<tr><th>Affiliation</th><td>Kahraman</td></tr>
+<tr><th>Birthday</th><td>4 Şubat</td></tr>
+<tr><th>Alias</th><td>Humanity</td></tr>
+<tr><th>Height</th><td>168 cm</td></tr>
+<tr><th>Weight</th><td>58 kg</td></tr>
+<tr><th>Occupation</th><td>Kahraman</td></tr>
+<tr><th>Weapon</th><td>Sentinel</td></tr>
+<tr><th>Special Ability</th><td>Guardian</td></tr>
+<tr><th>Trait</th><td>İyi kalpli lider ve silah ustası</td></tr>
+<tr><th>Lütuf</th><td>Ultraguardian</td></tr>
+<tr><th>Blood Type</th><td>AB+</td></tr>
+</table>
+</aside>
+</div>
+</main>
+</body>
+</html>
